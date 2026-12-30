@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Предпросмотр логотипов «Рядом Исполнители» — 3 концепта</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+        .lp-hero {
+            background: linear-gradient(135deg, #0d2c54 0%, #163f75 100%);
+            color: #fff;
+            padding: 34px 15px;
+            text-align: center;
+            border-bottom: 3px solid #FFCC00;
+        }
+        .lp-hero h1 { margin: 0 0 10px; font-size: 28px; }
+        .lp-hero p { margin: 0 auto; max-width: 760px; color: #E8EDF4; font-size: 15px; line-height: 1.5; }
+        .lp-main { max-width: 1200px; margin: 26px auto 50px; padding: 0 15px; }
+        .lp-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+        @media (min-width: 1100px) { .lp-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+        .lp-variant {
+            background: #fff;
+            border: 1px solid #E4E9F0;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(13,44,84,.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .lp-variant-title {
+            padding: 14px 18px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #0d2c54;
+            border-bottom: 1px solid #E4E9F0;
+            background: #fbfcfe;
+        }
+        .lp-variant-title small { display: block; font-weight: 400; font-size: 13px; color: #667085; margin-top: 3px; }
+        .lp-cell { padding: 16px 18px; border-bottom: 1px dashed #E4E9F0; }
+        .lp-cell:last-child { border-bottom: none; }
+        .lp-cell-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #667085; margin: 0 0 10px; }
+
+        /* 1. Светлая шапка сайта */
+        .lp-header-demo {
+            display: flex; align-items: center; gap: 12px;
+            background: #fff; border: 1px solid #E4E9F0; border-radius: 10px; padding: 12px 14px;
+        }
+        .lp-header-demo img { width: 52px; height: 52px; object-fit: contain; }
+        .lp-header-demo .t1 { font-size: 16px; font-weight: 800; color: #0d2c54; line-height: 1.2; }
+        .lp-header-demo .t2 { font-size: 11.5px; color: #666; margin-top: 3px; }
+
+        /* 2. Тёмный футер */
+        .lp-footer-demo {
+            display: flex; align-items: center; gap: 12px;
+            background: #111; border-radius: 10px; padding: 14px;
+        }
+        .lp-footer-demo img { width: 46px; height: 46px; object-fit: contain; }
+        .lp-footer-demo .t1 { font-size: 15px; font-weight: 800; color: #FFCC00; line-height: 1.2; }
+        .lp-footer-demo .t2 { font-size: 11.5px; color: #aaa; margin-top: 3px; }
+
+        /* 3. Круглая аватарка бота MAX */
+        .lp-avatar-demo { display: flex; align-items: center; gap: 14px; }
+        .lp-avatar-demo .circle {
+            width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
+            border: 3px solid #FFCC00; background: #fff; flex-shrink: 0;
+        }
+        .lp-avatar-demo .circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .lp-avatar-demo .bubble {
+            background: #eef2f7; border-radius: 12px 12px 12px 3px; padding: 10px 13px;
+            font-size: 13px; color: #344054; line-height: 1.45; max-width: 220px;
+        }
+        .lp-avatar-demo .bubble b { color: #0d2c54; }
+
+        /* 4. Фавиконка вкладки браузера */
+        .lp-tab-demo {
+            display: flex; align-items: flex-end; gap: 6px;
+        }
+        .lp-tab-demo .tab {
+            display: flex; align-items: center; gap: 8px;
+            background: #dee1e6; border-radius: 10px 10px 0 0; padding: 8px 14px 8px 10px;
+            font-size: 12.5px; color: #3c4043; max-width: 240px;
+        }
+        .lp-tab-demo .tab.active { background: #fff; box-shadow: 0 -1px 4px rgba(0,0,0,.12); }
+        .lp-tab-demo .tab img { width: 16px; height: 16px; }
+        .lp-tab-demo .tab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lp-tab-demo .tab .x { color: #9aa0a6; margin-left: 4px; }
+
+        /* SVG-исходник */
+        .lp-svg-box { background: #fbfcfe; border: 1px solid #E4E9F0; border-radius: 10px; padding: 10px; text-align: center; }
+        .lp-svg-box img { width: 96px; height: 96px; object-fit: contain; }
+        .lp-svg-box code { font-size: 11px; color: #667085; display: block; margin-top: 6px; word-break: break-all; }
+
+        .lp-note {
+            max-width: 1200px; margin: 0 auto 30px; padding: 0 15px;
+            font-size: 14px; color: #475467; line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lp-hero">
+        <h1>Логотип «Рядом Исполнители» — 3 концепта</h1>
+        <p>Каждый вариант показан в 4 форматах: светлая шапка сайта, тёмный футер, круглая аватарка бота MAX и фавиконка вкладки. Рабочие страницы (index.html, masters.html, cabinet.html) НЕ изменены — это отдельная тестовая страница. Выберите лучший вариант и скажите — внедрю его по всему порталу.</p>
+    </div>
+
+    <div class="lp-main">
+        <div class="lp-grid">
+
+            <!-- ================= ВАРИАНТ 1 ================= -->
+            <div class="lp-variant">
+                <div class="lp-variant-title">Вариант 1 — «Пин-уголок»<small>Графитовый щит + янтарный гео-пин с белой «Р» + строительный угольник внизу. Строгий, «защитный».</small></div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">1. Светлая шапка сайта</p>
+                    <div class="lp-header-demo">
+                        <img src="assets/logo-ri-v1.svg" alt="Логотип RI v1 в шапке">
+                        <div><div class="t1">Информационно-строительный портал</div><div class="t2">г. Ростов-на-Дону | Рядом Исполнители</div></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">2. Тёмный футер</p>
+                    <div class="lp-footer-demo">
+                        <img src="assets/logo-ri-v1.svg" alt="Логотип RI v1 в футере">
+                        <div><div class="t1">Рядом Исполнители</div><div class="t2">Проверенные мастера Ростова-на-Дону</div></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">3. Круглая аватарка бота MAX</p>
+                    <div class="lp-avatar-demo">
+                        <div class="circle"><img src="assets/avatar-ri-v1.png" alt="Аватарка RI v1"></div>
+                        <div class="bubble"><b>Рядом Исполнители</b><br>👋 Приветствуем! Выберите, что вас интересует:</div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">4. Фавиконка вкладки</p>
+                    <div class="lp-tab-demo">
+                        <div class="tab active"><img src="assets/logo-ri-v1.svg" alt=""><span>Рядом Исполнители — мастера</span><span class="x">✕</span></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">SVG-исходник</p>
+                    <div class="lp-svg-box"><img src="assets/logo-ri-v1.svg" alt="logo-ri-v1.svg"><code>assets/logo-ri-v1.svg • avatar-ri-v1.png 1024×1024</code></div>
+                </div>
+            </div>
+
+            <!-- ================= ВАРИАНТ 2 ================= -->
+            <div class="lp-variant">
+                <div class="lp-variant-title">Вариант 2 — «Квадрат-Р»<small>Янтарный квадрат + крупная графитовая «Р» + пин. Максимально близко к стилю Яндекс Исполнителей.</small></div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">1. Светлая шапка сайта</p>
+                    <div class="lp-header-demo">
+                        <img src="assets/logo-ri-v2.svg" alt="Логотип RI v2 в шапке">
+                        <div><div class="t1">Информационно-строительный портал</div><div class="t2">г. Ростов-на-Дону | Рядом Исполнители</div></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">2. Тёмный футер</p>
+                    <div class="lp-footer-demo">
+                        <img src="assets/logo-ri-v2.svg" alt="Логотип RI v2 в футере">
+                        <div><div class="t1">Рядом Исполнители</div><div class="t2">Проверенные мастера Ростова-на-Дону</div></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">3. Круглая аватарка бота MAX</p>
+                    <div class="lp-avatar-demo">
+                        <div class="circle"><img src="assets/avatar-ri-v2.png" alt="Аватарка RI v2"></div>
+                        <div class="bubble"><b>Рядом Исполнители</b><br>👋 Приветствуем! Выберите, что вас интересует:</div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">4. Фавиконка вкладки</p>
+                    <div class="lp-tab-demo">
+                        <div class="tab active"><img src="assets/logo-ri-v2.svg" alt=""><span>Рядом Исполнители — мастера</span><span class="x">✕</span></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">SVG-исходник</p>
+                    <div class="lp-svg-box"><img src="assets/logo-ri-v2.svg" alt="logo-ri-v2.svg"><code>assets/logo-ri-v2.svg • avatar-ri-v2.png 1024×1024</code></div>
+                </div>
+            </div>
+
+            <!-- ================= ВАРИАНТ 3 ================= -->
+            <div class="lp-variant">
+                <div class="lp-variant-title">Вариант 3 — «Дом-Р»<small>Графитовый дом с янтарной крышей, белая «Р» внутри и пик на коньке. Самый «строительный».</small></div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">1. Светлая шапка сайта</p>
+                    <div class="lp-header-demo">
+                        <img src="assets/logo-ri-v3.svg" alt="Логотип RI v3 в шапке">
+                        <div><div class="t1">Информационно-строительный портал</div><div class="t2">г. Ростов-на-Дону | Рядом Исполнители</div></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">2. Тёмный футер</p>
+                    <div class="lp-footer-demo">
+                        <img src="assets/logo-ri-v3.svg" alt="Логотип RI v3 в футере">
+                        <div><div class="t1">Рядом Исполнители</div><div class="t2">Проверенные мастера Ростова-на-Дону</div></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">3. Круглая аватарка бота MAX</p>
+                    <div class="lp-avatar-demo">
+                        <div class="circle"><img src="assets/avatar-ri-v3.png" alt="Аватарка RI v3"></div>
+                        <div class="bubble"><b>Рядом Исполнители</b><br>👋 Приветствуем! Выберите, что вас интересует:</div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">4. Фавиконка вкладки</p>
+                    <div class="lp-tab-demo">
+                        <div class="tab active"><img src="assets/logo-ri-v3.svg" alt=""><span>Рядом Исполнители — мастера</span><span class="x">✕</span></div>
+                    </div>
+                </div>
+
+                <div class="lp-cell">
+                    <p class="lp-cell-label">SVG-исходник</p>
+                    <div class="lp-svg-box"><img src="assets/logo-ri-v3.svg" alt="logo-ri-v3.svg"><code>assets/logo-ri-v3.svg • avatar-ri-v3.png 1024×1024</code></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <p class="lp-note">
+        Палитра во всех вариантах: графит <b>#111827</b>, янтарно-жёлтый <b>#FFCC00 / #F59E0B</b>, белый.
+        Файлы: <code>assets/logo-ri-v{1,2,3}.svg</code> (вектор, для шапки/футера/фавиконки) и <code>assets/avatar-ri-v{1,2,3}.png</code> 1024×1024 (для аватарки бота).
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- RI v1: «Пин-уголок» — гео-пин с белой Р на графитовом щите, угольник снизу -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFCC00"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Щит-основание (графит) -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#111827"/>
+  <!-- Гео-пин (янтарный): круг, сходящийся в точку внизу -->
+  <path d="M64 104 C 46 84 36 70 36 55 a28 28 0 0 1 56 0 c0 15 -10 29 -28 49 Z" fill="url(#g1)"/>
+  <!-- Буква Р белая: стол + чаша + нога -->
+  <rect x="53" y="37" width="8" height="38" rx="2" fill="#FFFFFF"/>
+  <path d="M57 37 h10 a12 12 0 0 1 0 24 h-10 z M63 44 v10 h4 a5 5 0 0 0 0 -10 z" fill="#FFFFFF"/>
+  <path d="M63 58 l10 17 h-9 l-8 -14 z" fill="#FFFFFF"/>
+  <!-- Строительный угольник -->
+  <rect x="22" y="106" width="84" height="6" rx="2" fill="#FFFFFF"/>
+  <path d="M22 98 l8 -8 v22 h-8 z" fill="#FFFFFF"/>
+  <path d="M106 98 l-8 -8 v22 h8 z" fill="#FFFFFF"/>
+</svg>
