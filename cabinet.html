@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет мастера — Рядом Исполнители | Дон-Строй-Инфо</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="stylesheet" href="ri-nav.css">
+    <link rel="stylesheet" href="cabinet.css">
+</head>
+<body class="rc-page">
+
+    <div class="gov-panel">
+        <div>Независимый информационно-строительный портал • Региональный справочник исполнителей</div>
+        <div>Информационно-справочный ресурс • Ростов-на-Дону и Юг России</div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo-placeholder">
+                    <a href="index.html"><img src="img/gerb.png" alt="Эмблема информационно-строительного портала"></a>
+                </div>
+                <div class="header-titles">
+                    <div class="site-title">Информационно-строительный портал</div>
+                    <div class="site-subtitle">г. Ростов-на-Дону | Региональный справочник исполнителей</div>
+                </div>
+            </div>
+            <button type="button" class="burger-toggle" aria-expanded="false" aria-controls="siteNav"><span aria-hidden="true">☰</span> <span class="burger-label">Меню</span></button>
+            <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+                <a class="nav-link" href="index.html">Главная (Компании)</a>
+                <a class="nav-link" href="stati-i-konsultacii.html">Статьи и консультации</a>
+                <a class="nav-link" href="vakansii.html">Вакансии</a>
+                <a class="nav-link" href="partnerstvo.html">Партнёрство</a>
+                <a class="nav-link" href="masters.html">Рядом Исполнители</a>
+                <a class="nav-link active" href="cabinet.html" aria-current="page">Личный кабинет</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="rc-hero">
+        <div class="rc-hero-inner">
+            <div class="rc-hero-badge">Кабинет мастера</div>
+            <h1>Личный <span class="rc-accent">кабинет</span> исполнителя</h1>
+            <p>Управляйте своей карточкой в каталоге «Рядом Исполнители»: статус занятости, прайс, фото работ и видео с объекта, заявки из закрытого клуба.</p>
+        </div>
+    </section>
+
+    <main class="rc-main">
+
+        <!-- ================= ЭКРАН ВХОДА / РЕГИСТРАЦИИ ================= -->
+        <section id="cabAuth">
+            <div class="rc-tabs" role="tablist">
+                <button type="button" class="rc-tab active" id="tabLogin" role="tab" aria-selected="true" data-tab="login">🔐 Вход для мастеров</button>
+                <button type="button" class="rc-tab" id="tabRegister" role="tab" aria-selected="false" data-tab="register">📝 Стать исполнителем (Анкета на сайте)</button>
+            </div>
+
+            <!-- Вход по коду из MAX -->
+            <div class="rc-panel" id="paneLogin">
+                <h2 class="rc-panel-title">Вход по коду из мессенджера MAX</h2>
+                <p class="rc-panel-sub">Введите телефон, указанный в вашей анкете. Мы пришлём 4-значный код в MAX (10 минут действия).</p>
+
+                <form id="loginForm" class="rc-form" novalidate>
+                    <label class="rc-field">
+                        <span class="rc-label">📞 Телефон мастера</span>
+                        <input type="tel" id="loginPhone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" required>
+                    </label>
+                    <button type="submit" class="rc-btn rc-btn-primary" id="loginRequestBtn">Получить код в MAX</button>
+                </form>
+
+                <div class="rc-hint" id="loginHint" hidden></div>
+
+                <form id="codeForm" class="rc-form" novalidate hidden>
+                    <label class="rc-field">
+                        <span class="rc-label">🔢 4-значный код из MAX</span>
+                        <input type="text" id="loginCode" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="one-time-code" class="rc-code-input">
+                    </label>
+                    <button type="submit" class="rc-btn rc-btn-primary" id="loginVerifyBtn">Войти в кабинет</button>
+                    <button type="button" class="rc-btn rc-btn-ghost" id="loginChangePhone">← Изменить телефон</button>
+                </form>
+
+                <div class="rc-msg" id="loginMsg" hidden></div>
+            </div>
+
+            <!-- Регистрация с сайта -->
+            <div class="rc-panel" id="paneRegister" hidden>
+                <h2 class="rc-panel-title">Анкета мастера / бригады</h2>
+                <p class="rc-panel-sub">Заполните анкету — она мгновенно уйдёт администратору на проверку. После одобрения карточка появится в каталоге.</p>
+
+                <form id="registerForm" class="rc-form" novalidate>
+                    <div class="rc-row">
+                        <label class="rc-field">
+                            <span class="rc-label">👤 Имя или название бригады *</span>
+                            <input type="text" id="regName" placeholder="Например: Алексей К. или Бригада «Дон»" required>
+                        </label>
+                        <label class="rc-field">
+                            <span class="rc-label">📞 Телефон *</span>
+                            <input type="tel" id="regPhone" placeholder="+7 (___) ___-__-__" inputmode="tel" required>
+                        </label>
+                    </div>
+                    <div class="rc-row">
+                        <label class="rc-field">
+                            <span class="rc-label">🏙 Город / регион</span>
+                            <select id="regCity">
+                                <option value="Ростов-на-Дону" selected>Ростов-на-Дону</option>
+                                <option value="Аксай">Аксай</option>
+                                <option value="Батайск">Батайск</option>
+                                <option value="Ростов-на-Дону и область">Ростов-на-Дону и область</option>
+                            </select>
+                        </label>
+                        <label class="rc-field">
+                            <span class="rc-label">🔨 Основная категория *</span>
+                            <select id="regCategory" required>
+                                <option value="" disabled selected>Выберите категорию</option>
+                                <option value="stroitelstvo">Строительство домов под ключ</option>
+                                <option value="fundament">Фундамент и бетонные работы</option>
+                                <option value="krovlya">Кровля и фасады</option>
+                                <option value="remont">Ремонт квартир и отделка</option>
+                                <option value="plitka">Плиточные работы и полы</option>
+                                <option value="santehnika">Сантехника и отопление</option>
+                                <option value="elektrika">Электрика и слаботочка</option>
+                                <option value="okna">Окна, двери и балконы</option>
+                                <option value="dvor">Двор, заборы и благоустройство</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="rc-field">
+                        <span class="rc-label">✍️ Специализация (одной строкой) *</span>
+                        <input type="text" id="regSpecialty" placeholder="Например: Санузлы под ключ, крупноформатный керамогранит" required>
+                    </label>
+                    <label class="rc-field">
+                        <span class="rc-label">💰 Мини-прайс (по одной позиции в строке)</span>
+                        <textarea id="regPriceList" rows="4" placeholder="Укладка плитки — от 1 800 ₽/м²&#10;Санузел под ключ — от 85 000 ₽&#10;Демонтаж — от 500 ₽/м²"></textarea>
+                    </label>
+                    <label class="rc-field">
+                        <span class="rc-label">📝 О себе и опыте работы</span>
+                        <textarea id="regAbout" rows="3" placeholder="Опыт, объекты, гарантия, как работаете с заказчиком"></textarea>
+                    </label>
+
+                    <label class="rc-consent">
+                        <input type="checkbox" id="regConsentPolicy">
+                        <span>Я ознакомлен(а) с <a href="policy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a> и согласен(на) на обработку ПДн (152-ФЗ) *</span>
+                    </label>
+                    <label class="rc-consent">
+                        <input type="checkbox" id="regConsentPublish">
+                        <span>Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие</a> на публикацию моих контактов и данных в открытом каталоге «Рядом Исполнители» *</span>
+                    </label>
+
+                    <button type="submit" class="rc-btn rc-btn-primary" id="regSubmitBtn" disabled>📨 Отправить анкету на проверку</button>
+                </form>
+
+                <div class="rc-msg" id="regMsg" hidden></div>
+            </div>
+        </section>
+
+        <!-- ================= АВТОРИЗОВАННЫЙ КАБИНЕТ ================= -->
+        <section id="cabApp" hidden>
+            <div class="rc-topbar">
+                <div>
+                    <div class="rc-topbar-name" id="cabName">—</div>
+                    <div class="rc-topbar-sub" id="cabSub">—</div>
+                </div>
+                <button type="button" class="rc-btn rc-btn-ghost" id="cabLogout">Выйти</button>
+            </div>
+
+            <!-- Статус занятости -->
+            <div class="rc-card rc-status-card">
+                <div>
+                    <div class="rc-card-title">Статус в каталоге</div>
+                    <div class="rc-status-text" id="cabStatusText">🟢 Свободен на этой неделе</div>
+                </div>
+                <label class="rc-switch" title="Переключить статус">
+                    <input type="checkbox" id="cabAvailable" checked>
+                    <span class="rc-switch-track" aria-hidden="true"></span>
+                </label>
+            </div>
+
+            <!-- Профиль -->
+            <div class="rc-card">
+                <div class="rc-card-title">Профиль мастера</div>
+                <form id="profileForm" class="rc-form" novalidate>
+                    <div class="rc-row">
+                        <label class="rc-field">
+                            <span class="rc-label">👤 Имя / название бригады</span>
+                            <input type="text" id="profName">
+                        </label>
+                        <label class="rc-field">
+                            <span class="rc-label">🏙 Город / регион</span>
+                            <input type="text" id="profCity">
+                        </label>
+                    </div>
+                    <label class="rc-field">
+                        <span class="rc-label">✍️ Специализация</span>
+                        <input type="text" id="profSpecialty">
+                    </label>
+                    <label class="rc-field">
+                        <span class="rc-label">📝 О себе</span>
+                        <textarea id="profAbout" rows="3"></textarea>
+                    </label>
+                    <button type="submit" class="rc-btn rc-btn-primary" id="profSaveBtn">💾 Сохранить профиль</button>
+                </form>
+            </div>
+
+            <!-- Мини-прайс -->
+            <div class="rc-card">
+                <div class="rc-card-title">Мини-прайс</div>
+                <p class="rc-card-sub">Строки «Услуга — Цена от ... ₽». Первая строка специализации берётся из профиля.</p>
+                <div id="priceRows" class="rc-price-rows"></div>
+                <div class="rc-price-actions">
+                    <button type="button" class="rc-btn rc-btn-ghost" id="priceAddRow">＋ Добавить услугу</button>
+                    <button type="button" class="rc-btn rc-btn-primary" id="priceSaveBtn">💾 Сохранить прайс</button>
+                </div>
+            </div>
+
+            <!-- Медиа -->
+            <div class="rc-card">
+                <div class="rc-card-title">Фото работ и видео с объекта</div>
+                <p class="rc-card-sub">Загрузите до 12 фото и один короткий вертикальный ролик (до 80 МБ). Они появятся в вашей карточке на masters.html.</p>
+
+                <div class="rc-upload-grid">
+                    <label class="rc-upload-box">
+                        <span class="rc-upload-emoji" aria-hidden="true">📷</span>
+                        <span class="rc-upload-title">Добавить фото работ</span>
+                        <span class="rc-upload-sub">JPG, PNG, WEBP • можно несколько</span>
+                        <input type="file" id="mediaPhotos" accept="image/*" multiple hidden>
+                    </label>
+                    <label class="rc-upload-box">
+                        <span class="rc-upload-emoji" aria-hidden="true">🎬</span>
+                        <span class="rc-upload-title">Добавить видео с объекта</span>
+                        <span class="rc-upload-sub">MP4, WEBM, MOV • короткий ролик</span>
+                        <input type="file" id="mediaVideo" accept="video/*" hidden>
+                    </label>
+                </div>
+
+                <div class="rc-pending-previews" id="pendingPreviews"></div>
+                <button type="button" class="rc-btn rc-btn-primary" id="mediaUploadBtn" disabled>⬆️ Загрузить выбранные файлы</button>
+                <div class="rc-msg" id="mediaMsg" hidden></div>
+
+                <div class="rc-gallery-title">Уже в вашей карточке</div>
+                <div class="rc-gallery" id="cabGallery"></div>
+            </div>
+
+            <!-- Мои заказы -->
+            <div class="rc-card">
+                <div class="rc-card-title">Мои заказы</div>
+                <p class="rc-card-sub">Заявки, которые вы забрали кнопкой «🙋‍♂️ Беру заказ» в закрытом клубе MAX.</p>
+                <div id="cabLeads" class="rc-leads"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <p class="rc-foot-title">О проекте</p>
+                <p class="rc-foot-text">Информационно-справочный строительный портал<br>г. Ростова-на-Дону и Юга России. Сведения носят<br>информационный характер и не являются<br>публичной офертой (ст. 437 ГК РФ).</p>
+            </div>
+            <div>
+                <p class="rc-foot-title">Юридическая информация</p>
+                <ul class="rc-foot-list">
+                    <li><a href="policy.html">Политика обработки персональных данных</a></li>
+                    <li><a href="soglasie.html">Согласие на обработку ПД</a></li>
+                    <li><a href="masters.html">Рядом Исполнители — каталог мастеров</a></li>
+                    <li>⚖️ Оператор ПД: ИП Колодий А. В., ИНН 390521417381</li>
+                </ul>
+            </div>
+        </div>
+        <div class="rc-foot-bottom">
+            <p>© 2026 Информационно-справочный строительный портал г. Ростова-на-Дону и Юга России. ИП Колодий Александр Васильевич, ИНН 390521417381.</p>
+        </div>
+    </footer>
+
+    <script src="ri-config.js"></script>
+    <script src="cabinet.js"></script>
+</body>
+</html>

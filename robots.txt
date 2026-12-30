@@ -1,0 +1,79 @@
+# robots.txt — информационный строительный портал «Дон-Строй-Инфо»
+# Основной домен: https://дон-строй-инфо.рф/
+# Punycode-эквивалент: https://xn-----jlcsdwecceqln8a.xn--p1ai/
+# Действует с 13.12.2026
+
+# ── Поисковые системы ────────────────────────────────────────────────
+User-agent: *
+Allow: /
+Disallow: /nul
+Disallow: /*?*utm_
+Disallow: /*&utm_
+Disallow: /*?ysclid=
+Disallow: /*&yclid=
+Disallow: /*?from=
+Disallow: /*&from=
+Disallow: /callback
+Disallow: /sendform
+
+# Яндекс
+User-agent: Yandex
+Disallow: /nul
+Disallow: /*?*utm_
+Disallow: /*&utm_
+Disallow: /*?yclid=
+Disallow: /*&yclid=
+Disallow: /*ysclid=
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&ysclid&from
+Host(url) https://дон-строй-инфо.рф/
+
+# Google
+User-agent: Googlebot
+Allow: /
+Disallow: /nul
+
+# ── Нейросетевые краулеры и AI-поиск ─────────────────────────────────
+# Яндекс Нейро / Алиса (поиск и генеративные ответы)
+User-agent: YandexBot
+Allow: /
+Disallow: /nul
+
+User-agent: YandexAdditional
+Allow: /
+Disallow: /nul
+
+# Google AI (Gemini, AI Overviews)
+User-agent: Google-Extended
+Allow: /
+Disallow: /nul
+
+# OpenAI (ChatGPT, поиск в ChatGPT)
+User-agent: GPTBot
+Allow: /
+Disallow: /nul
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /nul
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /nul
+
+# Прочие AI-краулеры
+User-agent: ClaudeBot
+Allow: /
+Disallow: /nul
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /nul
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /nul
+
+# ── Карта сайта ──────────────────────────────────────────────────────
+Sitemap: https://дон-строй-инфо.рф/sitemap.xml
+# Альтернатива в Punycode (для роботов, не поддерживающих IDN в URL):
+# Sitemap: https://xn-----jlcsdwecceqln8a.xn--p1ai/sitemap.xml

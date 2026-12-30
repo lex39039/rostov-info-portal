@@ -1,0 +1,1017 @@
+/* ============================================================
+   masters.css — изолированные стили раздела «Рядом Исполнители»
+   Все классы и переменные с префиксом .ri- / --ri-
+   ============================================================ */
+
+:root {
+    --ri-yellow: #FFCC00;
+    --ri-yellow-hover: #F2C200;
+    --ri-dark: #1A1A1A;
+    --ri-navy: #0D2C54; /* фирменный синий шапки портала */
+    --ri-bg: #F5F7FA;
+    --ri-card-bg: #FFFFFF;
+    --ri-muted: #667085;
+    --ri-green: #28A745;
+    --ri-red: #E53935;
+}
+
+.ri-page {
+    background: var(--ri-bg);
+}
+
+/* ---------- Hero ---------- */
+.ri-hero {
+    background: linear-gradient(135deg, var(--ri-navy) 0%, #163F75 70%, #1d4d8f 100%);
+    color: #fff;
+    padding: 44px 15px 40px;
+    border-bottom: 3px solid var(--ri-yellow);
+    text-align: center;
+}
+.ri-hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.ri-hero-badge {
+    display: inline-block;
+    background: var(--ri-yellow);
+    color: var(--ri-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+.ri-hero h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+}
+.ri-hero h1 .ri-accent {
+    color: var(--ri-yellow);
+}
+.ri-hero p {
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 760px;
+    color: #E8EDF4;
+}
+
+/* ---------- Layout ---------- */
+.ri-main {
+    max-width: 1200px;
+    margin: 26px auto;
+    padding: 0 15px;
+}
+
+/* ---------- Панель фильтров ---------- */
+.ri-filters {
+    background: var(--ri-card-bg);
+    border: 1px solid #E4E9F0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(13, 44, 84, 0.06);
+    padding: 18px;
+    margin-bottom: 22px;
+}
+.ri-filter-group + .ri-filter-group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed #E4E9F0;
+}
+.ri-filter-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ri-navy);
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.ri-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ri-pill {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ri-navy);
+    background: #EEF2F7;
+    border: 1px solid #DDE4EC;
+    border-radius: 999px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+}
+.ri-pill:hover {
+    border-color: var(--ri-yellow);
+}
+.ri-pill.active {
+    background: var(--ri-yellow);
+    color: var(--ri-dark);
+    border-color: var(--ri-yellow);
+    font-weight: 800;
+}
+
+/* Тумблеры */
+.ri-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.ri-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ri-dark);
+    cursor: pointer;
+    user-select: none;
+}
+.ri-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.ri-toggle-track {
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: #C9D2DE;
+    position: relative;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+.ri-toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+}
+.ri-toggle input:checked + .ri-toggle-track {
+    background: var(--ri-yellow);
+}
+.ri-toggle input:checked + .ri-toggle-track::after {
+    transform: translateX(18px);
+}
+.ri-toggle input:focus-visible + .ri-toggle-track {
+    outline: 2px solid var(--ri-navy);
+    outline-offset: 2px;
+}
+
+/* Счётчик */
+.ri-counter {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--ri-muted);
+}
+.ri-counter strong {
+    color: var(--ri-navy);
+}
+
+/* ---------- Сетка карточек ---------- */
+.ri-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* ---------- Карточка мастера ---------- */
+.ri-card {
+    background: var(--ri-card-bg);
+    border: 1px solid #E4E9F0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(13, 44, 84, 0.06);
+    padding: 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.ri-card.tariff-pro {
+    border: 2px solid var(--ri-yellow);
+    box-shadow: 0 4px 16px rgba(255, 204, 0, 0.25);
+}
+.ri-card.tariff-top {
+    border: 2px solid var(--ri-navy);
+}
+
+.ri-card-badge {
+    position: absolute;
+    top: -11px;
+    right: 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+.ri-card-badge.badge-pro {
+    background: linear-gradient(90deg, #FFCC00, #FFB300);
+    color: var(--ri-dark);
+}
+.ri-card-badge.badge-top {
+    background: var(--ri-navy);
+    color: #F3DFAE;
+}
+
+.ri-card-head {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+.ri-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ri-navy), #2A5CA8);
+    overflow: hidden;
+    user-select: none;
+}
+.ri-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ri-card-title {
+    min-width: 0;
+}
+.ri-card-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ri-dark);
+    margin: 0 0 4px;
+    line-height: 1.3;
+}
+.ri-card-verified {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ri-navy);
+    background: #EEF2F7;
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+.ri-card-specialty {
+    font-size: 14px;
+    color: var(--ri-muted);
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Статусы */
+.ri-card-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ri-status-free {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1E7E34;
+    background: #E6F6EA;
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+.ri-status-free::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ri-green);
+}
+.ri-status-emergency {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--ri-red);
+    border-radius: 999px;
+    padding: 4px 12px;
+    animation: ri-blink 1.2s ease-in-out infinite;
+}
+@keyframes ri-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ri-status-emergency { animation: none; }
+}
+
+/* Районы, цена, опыт */
+.ri-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+}
+.ri-meta-chip {
+    background: #F1F4F8;
+    color: #344054;
+    border-radius: 8px;
+    padding: 4px 10px;
+}
+.ri-meta-chip.ri-price {
+    background: #FFF8DC;
+    color: #7A5C00;
+    font-weight: 700;
+}
+
+.ri-card-desc {
+    font-size: 13.5px;
+    color: #475467;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Плашки «Народного индекса доверия» */
+.ri-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.ri-trust-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #7A5C00;
+    background: #FFF4CC;
+    border: 1px solid #F2E29B;
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+.ri-trust-badge::before {
+    content: '★ ';
+}
+
+/* Кнопки связи */
+.ri-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+.ri-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    transition: filter 0.2s ease, background 0.2s ease;
+}
+.ri-btn:hover { filter: brightness(0.96); }
+.ri-btn-call {
+    background: var(--ri-green);
+    color: #fff;
+}
+.ri-btn-tg {
+    background: #2AABEE;
+    color: #fff;
+}
+.ri-btn-request {
+    background: var(--ri-yellow);
+    color: var(--ri-dark);
+    border-color: #E6B800;
+}
+
+/* Пустой результат / ошибка */
+.ri-empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--ri-muted);
+    font-size: 15px;
+    background: var(--ri-card-bg);
+    border: 1px dashed #DDE4EC;
+    border-radius: 14px;
+}
+
+/* ---------- Модальное окно (заглушка) ---------- */
+.ri-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 44, 84, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 10000;
+}
+.ri-modal-overlay[hidden] {
+    display: none;
+}
+.ri-modal {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 26px 22px;
+    text-align: center;
+    border-top: 4px solid var(--ri-yellow);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+.ri-modal h3 {
+    margin: 0 0 10px;
+    color: var(--ri-navy);
+    font-size: 19px;
+}
+.ri-modal p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ri-muted);
+    line-height: 1.5;
+}
+/* ---------- Кнопки заказа в Hero и панели фильтров ---------- */
+.ri-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 22px;
+}
+.ri-btn-lead-main {
+    background: var(--ri-yellow);
+    color: var(--ri-dark);
+    border: 1px solid #E6B800;
+    font-size: 15.5px;
+    padding: 15px 26px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(255, 204, 0, 0.4);
+}
+.ri-btn-lead-main:hover {
+    background: var(--ri-yellow-hover);
+    filter: none;
+}
+.ri-btn-lead-plain {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    font-size: 15px;
+    padding: 14px 24px;
+    border-radius: 14px;
+}
+.ri-btn-lead-plain:hover {
+    border-color: var(--ri-yellow);
+    color: var(--ri-yellow);
+    filter: none;
+}
+/* Кнопка «Стать исполнителем» (регистрация в MAX) */
+.ri-btn-become-master {
+    display: inline-block;
+    background: #2B5FE3;
+    color: #fff;
+    font-size: 15px;
+    padding: 14px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    text-align: center;
+}
+.ri-btn-become-master:hover {
+    background: #1e4fc2;
+    color: #fff;
+    filter: none;
+}
+.ri-btn-become-master-footer {
+    margin: 10px 0;
+    max-width: 360px;
+}
+/* Кнопка «Личный кабинет мастера» */
+.ri-btn-cabinet {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 2px solid var(--ri-yellow);
+    font-size: 15px;
+    padding: 13px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    text-align: center;
+}
+.ri-btn-cabinet:hover {
+    background: var(--ri-yellow);
+    color: var(--ri-dark);
+    filter: none;
+}
+.ri-btn-cabinet-footer {
+    display: inline-block;
+    margin: 10px 0;
+    max-width: 360px;
+}
+/* Статус «Занят» */
+.ri-status-busy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #9B1C1C;
+    background: #FDECEC;
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+.ri-status-busy::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ri-red);
+}
+/* Галерея работ мастера в карточке */
+.ri-card-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+.ri-gallery-item {
+    width: 96px;
+    height: 96px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E4E9F0;
+    background: #F1F4F8;
+    position: relative;
+}
+.ri-gallery-item img,
+.ri-gallery-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* Блок «Прайс-лист и работы» в карточке мастера */
+.ri-card-price {
+    margin: 12px 0;
+    padding: 12px 14px;
+    background: rgba(13, 44, 84, 0.05);
+    border: 1px solid rgba(13, 44, 84, 0.15);
+    border-left: 4px solid var(--ri-navy, #0D2C54);
+    border-radius: 10px;
+}
+.ri-card-price-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ri-navy, #0D2C54);
+    margin-bottom: 6px;
+}
+.ri-card-price-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ri-card-price-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #333;
+    padding: 2px 0;
+}
+.ri-card-price-list li::before {
+    content: "• ";
+    color: var(--ri-yellow, #FFCC00);
+    font-weight: 700;
+}
+.ri-main-lead {
+    text-align: center;
+    margin-bottom: 18px;
+}
+.ri-main-lead .ri-btn-lead-main {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* ---------- Модальное окно заявки ---------- */
+.ri-modal-x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #EEF2F7;
+    color: var(--ri-navy);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+}
+.ri-modal-x:hover {
+    background: #DDE4EC;
+}
+.ri-lead-modal {
+    position: relative;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 26px 20px;
+    text-align: left;
+    border-top: 5px solid var(--ri-yellow);
+}
+.ri-lead-subtitle {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    color: var(--ri-muted);
+    line-height: 1.45;
+}
+.ri-lead-modal h3 {
+    margin: 0 0 6px;
+    color: var(--ri-navy);
+    font-size: 20px;
+    line-height: 1.25;
+    padding-right: 36px;
+}
+
+.ri-field {
+    display: block;
+    margin-bottom: 14px;
+}
+.ri-field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ri-navy);
+    margin-bottom: 6px;
+}
+.ri-lead-modal select,
+.ri-lead-modal input[type="text"],
+.ri-lead-modal input[type="tel"],
+.ri-lead-modal textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ri-dark);
+    background: #F8FAFC;
+    border: 1.5px solid #D7DEE8;
+    border-radius: 10px;
+    padding: 13px 14px;
+    min-height: 48px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ri-lead-modal select:focus,
+.ri-lead-modal input:focus,
+.ri-lead-modal textarea:focus {
+    outline: none;
+    border-color: var(--ri-yellow);
+    background: #fff;
+}
+.ri-lead-modal textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+.ri-lead-contacts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+@media (min-width: 480px) {
+    .ri-lead-contacts {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 12px;
+    }
+}
+
+/* Фото */
+.ri-photo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ri-navy);
+    background: #EEF2F7;
+    border: 1.5px dashed #B9C4D2;
+    border-radius: 10px;
+    padding: 13px 18px;
+    cursor: pointer;
+    min-height: 48px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ri-photo-btn:hover {
+    border-color: var(--ri-yellow);
+    background: #FFFBEA;
+}
+.ri-photo-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+.ri-photo-item {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #DDE4EC;
+    background: #F1F4F8;
+}
+.ri-photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.ri-photo-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(26, 26, 26, 0.72);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ri-photo-remove:hover {
+    background: var(--ri-red);
+}
+
+/* Голосовая запись */
+.ri-voice-recording[hidden],
+.ri-voice-result[hidden],
+.ri-voice-hint[hidden],
+.ri-voice-btn[hidden] {
+    display: none !important;
+}
+.ri-voice-btn {
+    font-family: inherit;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ri-navy);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 16px;
+    min-height: 48px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.ri-voice-btn:hover {
+    background: #163F75;
+}
+.ri-voice-recording {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    background: #FDECEA;
+    border: 1.5px solid #F5B7B1;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.ri-voice-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ri-red);
+    animation: ri-blink 1s ease-in-out infinite;
+    flex-shrink: 0;
+}
+#riVoiceTimer {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ri-red);
+    font-variant-numeric: tabular-nums;
+}
+.ri-voice-stop {
+    margin-left: auto;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ri-red);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+.ri-voice-result {
+    margin-top: 10px;
+    background: #F1F4F8;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.ri-voice-result audio {
+    width: 100%;
+    display: block;
+    margin-bottom: 8px;
+}
+.ri-voice-delete {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ri-red);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+}
+.ri-voice-hint {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: var(--ri-muted);
+    line-height: 1.45;
+}
+
+/* Чекбокс 152-ФЗ */
+.ri-lead-consent {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    color: #475467;
+    line-height: 1.5;
+    margin: 4px 0 14px;
+    cursor: pointer;
+}
+.ri-lead-consent input {
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    accent-color: var(--ri-navy);
+    cursor: pointer;
+}
+.ri-lead-consent a {
+    color: var(--ri-navy);
+}
+
+/* Кнопка отправки */
+.ri-lead-submit {
+    font-family: inherit;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ri-dark);
+    background: var(--ri-yellow);
+    border: 1px solid #E6B800;
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-height: 52px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 204, 0, 0.35);
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+.ri-lead-submit:hover:not(:disabled) {
+    background: var(--ri-yellow-hover);
+}
+.ri-lead-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Экран успеха */
+.ri-lead-success,
+.ri-lead-fallback {
+    text-align: center;
+    padding: 20px 6px;
+}
+.ri-success-check {
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #E6F6EA;
+    color: var(--ri-green);
+    font-size: 38px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--ri-green);
+}
+.ri-lead-success h3,
+.ri-lead-fallback h3 {
+    padding-right: 0;
+    text-align: center;
+}
+.ri-lead-success p,
+.ri-lead-fallback p {
+    font-size: 14.5px;
+    color: var(--ri-muted);
+    line-height: 1.55;
+    margin: 0 0 20px;
+}
+.ri-fallback-icon {
+    font-size: 44px;
+    margin-bottom: 10px;
+}
+.ri-btn-max {
+    background: #2B5FE3;
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 15px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+}
+.ri-btn-max:hover {
+    background: #2451c7;
+    filter: none;
+}
+.ri-lead-fallback .ri-btn-tg {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 13px 20px;
+    margin-bottom: 12px;
+}
+.ri-lead-success-max {
+    margin-bottom: 14px;
+}
+.ri-fallback-retry {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ri-navy);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 10px;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .ri-lead-modal {
+        padding: 22px 14px;
+        max-height: 94vh;
+    }
+    .ri-hero-actions .ri-btn {
+        width: 100%;
+    }
+}
+
+/* ---------- Адаптив ---------- */
+@media (min-width: 700px) {
+    .ri-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ri-hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ri-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .ri-hero {
+        padding: 32px 12px 30px;
+    }
+    .ri-hero h1 {
+        font-size: 24px;
+    }
+    .ri-hero p {
+        font-size: 14px;
+    }
+    .ri-card {
+        padding: 15px;
+    }
+    .ri-card-actions .ri-btn {
+        flex: 1 1 auto;
+    }
+}
