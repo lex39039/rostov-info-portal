@@ -791,3 +791,51 @@ async def masters_register(payload: MasterRegisterIn):
         "master_id": master_id,
         "message": "Анкета отправлена на проверку администратору. Обычно проверка занимает 10–30 минут.",
     }
+
+
+# ==================== ВРЕМЕННЫЙ ЭНДПОИНТ ВЫГРУЗКИ (миграция Amvera → YC) ====================
+# ЗАЩИЩЁН токеном MIGRATION_TOKEN (env). УДАЛИТЬ ПОСЛЕ ВЫГРУЗКИ ДАННЫХ.
+# GET /api/_mig/dump?token=...  — zip со всем /data (ryadom.db, uploads/, WAL)
+# GET /api/_mig/secrets?token=... — значения секретов окружения для переноса
+
+import base64 as _mig_b64
+import io as _mig_io
+import zipfile as _mig_zip
+
+_MIG_TOKEN = os.environ.get("MIGRATION_TOKEN", "")
+
+
+def _mig_check(request: Request) -> bool:
+    return bool(_MIG_TOKEN) and request.headers.get("x-migration-token") == _MIG_TOKEN
+
+
+@app.get("/api/_mig/dump")
+async def mig_dump(request: Request):
+    from fastapi.responses import Response
+    if not _mig_check(request):
+        return JSONResponse(status_code=403, content={"ok": False})
+    buf = _mig_io.BytesIO()
+    with _mig_zip.ZipFile(buf, "w", _mig_zip.ZIP_DEFLATED) as zf:
+        for root, _dirs, files in os.walk(UPLOAD_DIR):
+            for f in files:
+                p = os.path.join(root, f)
+                zf.write(p, os.path.relpath(p, UPLOAD_DIR))
+        # сама база (включая WAL/SHM, если есть)
+        for name in os.listdir(os.path.dirname(db.DB_PATH)):
+            if name.startswith("ryadom.db"):
+                p = os.path.join(os.path.dirname(db.DB_PATH), name)
+                zf.write(p, name)
+    return Response(
+        content=buf.getvalue(),
+        media_type="application/zip",
+        headers={"Content-Disposition": 'attachment; filename="ri-migration.zip"'},
+    )
+
+
+@app.get("/api/_mig/secrets")
+async def mig_secrets(request: Request):
+    if not _mig_check(request):
+        return JSONResponse(status_code=403, content={"ok": False})
+    keys = ["MAX_BOT_TOKEN", "OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL", "MAX_API_BASE"]
+    return {"ok": True, "secrets": {k: os.environ.get(k, "") for k in keys}}
+# ==================== КОНЕЦ ВРЕМЕННОГО ЭНДПОИНТА ====================

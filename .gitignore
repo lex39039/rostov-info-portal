@@ -1,3 +1,6 @@
-.env
+.env        
 __pycache__/
-*.db
+*.db        
+.yc-setup/
+migration/
+authorized_key.json
