@@ -234,8 +234,11 @@ async def notify_club_new_lead(lead_data, photo_files=None, voice_file=None):
         if voice_file:
             await send_audio(club_chat_id, voice_file)
 
-    # Дубль админу (с полными контактами), если клуб не привязан
-    if not club_chat_id and admin_chat_id:
+    # Дубль админу (с полными контактами):
+    #  — если клуб не привязан, это основной канал;
+    #  — если клуб привязан, админ всё равно получает копию с контактами
+    #    (карточка в клубе остаётся без имени и телефона).
+    if admin_chat_id:
         admin_text = format_lead_card(lead_data)
         if lead_id:
             admin_text = f"Заявка №{lead_id}\n" + admin_text
