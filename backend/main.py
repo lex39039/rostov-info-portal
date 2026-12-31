@@ -201,7 +201,7 @@ async def lifespan(app: FastAPI):
     # Инициализация БД и запуск фонового цикла бота MAX
     db.init_db()
     # Диагностика сборки: показываем, какой код реально работает на сервере
-    print(f"[ri] BUILD 2026-12-30.8 (msk1 + cabinet + registration)")
+    print(f"[ri] BUILD 2027-01-01.1 (migration endpoint)")
     print(f"[ri] AI consultant configured={ai_consultant.is_configured()} "
           f"model={ai_consultant.OPENAI_MODEL} base_url_custom={bool(ai_consultant.OPENAI_BASE_URL)}")
     # Резервное наполнение каталога.
@@ -279,7 +279,7 @@ def client_ip(request: Request) -> str:
 async def health():
     return {
         "status": "ok",
-        "build": "2026-12-30.8",
+        "build": "2027-01-01.1",
         "max_bot": "connected" if max_bot.bot_status.get("connected") else "disconnected",
         "max_bot_error": max_bot.bot_status.get("last_error"),
         "masters_in_db": len(db.get_masters(only_approved=True)),
