@@ -458,6 +458,19 @@
     justify-content: center;
     margin-top: 22px;
 }
+/* Плашка «отключите VPN для входа через MAX» */
+.ri-vpn-hint {
+    margin: 12px auto 0;
+    max-width: 560px;
+    padding: 8px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #7a5b00;
+    background: #fff6d9;
+    border: 1px solid #f0d878;
+    border-radius: 10px;
+    text-align: center;
+}
 .ri-btn-lead-main {
     background: var(--ri-yellow);
     color: var(--ri-dark);
@@ -945,6 +958,20 @@
     padding: 15px 20px;
     margin-bottom: 10px;
     border-radius: 12px;
+}
+.ri-btn-call {
+    background: var(--ri-green, #28A745);
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 15px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+.ri-btn-call:hover {
+    filter: brightness(0.93);
 }
 .ri-btn-max:hover {
     background: #2451c7;

@@ -204,6 +204,8 @@ body.rc-page {
 }
 .rc-panel-title { margin: 0 0 6px; font-size: 21px; color: var(--rc-navy); }
 .rc-panel-sub { margin: 0 0 18px; font-size: 14px; color: var(--rc-muted); line-height: 1.5; }
+/* Плашка «отключите VPN для входа через MAX» */
+.rc-vpn-hint { margin: -10px 0 18px; padding: 8px 12px; font-size: 13px; line-height: 1.4; color: #7a5b00; background: #fff6d9; border: 1px solid #f0d878; border-radius: 10px; }
 
 /* ---------- Формы ---------- */
 .rc-form { display: flex; flex-direction: column; gap: 14px; }

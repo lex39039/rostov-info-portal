@@ -108,14 +108,24 @@
     function loadFromApi() {
         var baseUrl = getApiBaseUrl();
         if (!baseUrl) return Promise.reject(new Error('API_BASE_URL не задан'));
-        return fetch(baseUrl + '/api/masters', { method: 'GET' })
+        // Таймаут 4 с: если API зависает (например, домен недоступен),
+        // быстро падаем в catch и откатываемся на локальный masters.json
+        var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 4000) : null;
+        var opts = { method: 'GET' };
+        if (controller) opts.signal = controller.signal;
+        return fetch(baseUrl + '/api/masters', opts)
             .then(function (response) {
+                if (timer) clearTimeout(timer);
                 if (!response.ok) throw new Error('HTTP ' + response.status);
                 return response.json();
             })
             .then(function (data) {
                 if (!data || !Array.isArray(data.masters)) throw new Error('Неверный формат ответа API');
                 return data.masters;
+            }, function (err) {
+                if (timer) clearTimeout(timer);
+                throw err;
             });
     }
 

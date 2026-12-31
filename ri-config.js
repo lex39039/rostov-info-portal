@@ -3,9 +3,9 @@
    Адрес бэкенда меняется только здесь.
    ============================================================ */
 window.RI_CONFIG = {
-    // Реальный URL сервиса на Amvera (проект ryadom-ispolniteli-api, регион msk1 — Москва;
-    // ProxyAPI доступен только из российского региона)
-    API_BASE_URL: "https://ryadom-ispolniteli-api-lexxx.msk1.amvera.tech",
+    // Реальный URL сервиса на Yandex Cloud (ВМ ri-api, регион ru-central1;
+    // домен api.дон-строй-инфо.рф доступен и из РФ, и из-за рубежа)
+    API_BASE_URL: "https://api.дон-строй-инфо.рф",
     SUPPORT_MAX_BOT: "https://max.ru", // приоритетный бот поддержки в мессенджере MAX
     SUPPORT_TG_BOT: "https://t.me" // запасной бот поддержки в Telegram (заменим позже на реальную)
 };
